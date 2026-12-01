@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday AMORY ❤️</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #1e3a5f;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 10;
+        }
+        /* شاشة البداية */
+        .envelope-screen {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+            border: 1px solid #bae6fd;
+            transition: all 0.6s ease;
+        }
+        .heart-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            margin-top: 25px;
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+            transition: transform 0.2s;
+        }
+        .heart-btn:active {
+            transform: scale(0.95);
+        }
+        /* بطاقة الإهداء */
+        .card-screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 45px 25px;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(14, 165, 233, 0.18);
+            border: 1px solid #e0f2fe;
+            animation: fadeIn 1s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .name-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .en-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #0284c7;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .message {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #334155;
+            margin-bottom: 30px;
+        }
+        .music-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 15px;
+            border: 1px solid #bae6fd;
+            font-size: 14px;
+            color: #0369a1;
+            cursor: pointer;
+        }
+        /* القلوب السماوية المتطايرة */
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 22px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.85;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+            100% { transform: translateY(-100vh) scale(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الشاشة الأولى -->
+    <div class="envelope-screen" id="startScreen">
+        <div style="font-size: 50px; margin-bottom: 15px;">🩵</div>
+        <h2 style="color: #0369a1; margin-bottom: 10px;">إهداء خاص إلى Amer</h2>
+        <p style="color: #64748b; font-size: 15px;">ارفع الصوت واضغط لفتح البطاقة</p>
+        <button class="heart-btn" onclick="openCard()">افتح الإهداء ✨</button>
+    </div>
+
+    <!-- الشاشة الثانية -->
+    <div class="card-screen" id="cardScreen">
+        <div class="name-badge">🩵 Amer 🩵</div>
+        <h1 class="en-title" dir="ltr">Happy Birthday AMORY ❤️</h1>
+        <p class="message">
+            كل عام وأنت بخير وصحة وسعادة،<br>
+            سنة جديدة مليانة فرح وتحقيق لكل أمنياتك الجميلة يا رب 🩵
+        </p>
+        <div class="music-bar" onclick="document.getElementById('bgMusic').play()">
+            <span>🎵</span>
+            <span id="musicStatus">جاري تشغيل الأغنية...</span>
+        </div>
+    </div>
+</div>
+
+<!-- مشغل الصوت -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function openCard() {
+        document.getElementById('startScreen').style.display = 'none';
+        document.getElementById('cardScreen').style.display = 'block';
+        
+        var audio = document.getElementById('bgMusic');
+        audio.play().catch(function(error) {
+            document.getElementById('musicStatus').innerText = "اضغط هنا لتشغيل الصوت 🔊";
+        });
+
+        setInterval(createHeart, 350);
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        const icons = ['🩵', '🤍', '✨', '🎂'];
+        heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+</script>
+
+</body>
+</html>
